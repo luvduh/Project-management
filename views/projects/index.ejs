@@ -1,0 +1,47 @@
+<%- include("../partials/header", { title: "Projects" }) %>
+
+<div class="container">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Projects</h2>
+    <a href="/projects/new" class="btn btn-brand">New project</a>
+  </div>
+
+  <% if (projects.length === 0) { %>
+    <div class="box text-center py-5">
+      <h5>No projects yet</h5>
+      <p class="mb-3">Add your first project to get started.</p>
+      <a href="/projects/new" class="btn btn-brand">Add a project</a>
+    </div>
+  <% } else { %>
+    <div class="box p-0 table-responsive">
+      <table class="table mb-0 align-middle">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Client</th>
+            <th>Status</th>
+            <th>Priority</th>
+            <th>Due date</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% projects.forEach(project => { %>
+            <tr>
+              <td class="fw-semibold"><%= project.name %></td>
+              <td><%= project.client || "-" %></td>
+              <td><span class="status status-<%= project.status.replace(" ", "-").toLowerCase() %>"><%= project.status %></span></td>
+              <td><%= project.priority %></td>
+              <td><%= project.dueDate ? project.dueDate.toLocaleDateString("en-CA", { timeZone: "UTC" }) : "-" %></td>
+              <td class="text-end">
+                <a href="/projects/<%= project._id %>" class="btn btn-sm btn-light border">View</a>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</div>
+
+<%- include("../partials/footer") %>
