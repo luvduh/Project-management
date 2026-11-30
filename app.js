@@ -12,8 +12,13 @@ app.set("views", path.join(__dirname, "views"));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, "public")));
 
+app.use((req, res, next) => {
+  res.locals.currentPath = req.path;
+  next();
+});
+
 app.get("/", (req, res) => {
-  res.send("Stride is running.");
+  res.render("index");
 });
 
 connectDB().then(() => {
