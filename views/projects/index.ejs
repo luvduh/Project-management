@@ -6,11 +6,51 @@
     <a href="/projects/new" class="btn btn-brand">New project</a>
   </div>
 
-  <% if (projects.length === 0) { %>
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-md">
+      <div class="box">
+        <div class="label">Total</div>
+        <div class="count"><%= counts.total %></div>
+      </div>
+    </div>
+    <% statuses.forEach(s => { %>
+      <div class="col-6 col-md">
+        <div class="box">
+          <div class="label"><%= s %></div>
+          <div class="count"><%= counts[s] %></div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+
+  <form action="/projects" method="GET" class="row g-2 mb-3">
+    <div class="col-md-6">
+      <input type="text" name="search" class="form-control" placeholder="Search by name or client" value="<%= search %>">
+    </div>
+    <div class="col-md-3">
+      <select name="status" class="form-select">
+        <option value="">All statuses</option>
+        <% statuses.forEach(s => { %>
+          <option <%= status === s ? "selected" : "" %>><%= s %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="col-md-3 d-flex gap-2">
+      <button type="submit" class="btn btn-brand flex-fill">Search</button>
+      <a href="/projects" class="btn btn-light border flex-fill">Clear</a>
+    </div>
+  </form>
+
+  <% if (counts.total === 0) { %>
     <div class="box text-center py-5">
       <h5>No projects yet</h5>
       <p class="mb-3">Add your first project to get started.</p>
       <a href="/projects/new" class="btn btn-brand">Add a project</a>
+    </div>
+  <% } else if (projects.length === 0) { %>
+    <div class="box text-center py-5">
+      <h5>No matching projects</h5>
+      <p class="mb-0">Try a different search or status.</p>
     </div>
   <% } else { %>
     <div class="box p-0 table-responsive">

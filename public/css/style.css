@@ -124,3 +124,8 @@ body {
 a {
   color: var(--brand);
 }
+
+.count {
+  font-size: 1.6rem;
+  font-weight: 700;
+}

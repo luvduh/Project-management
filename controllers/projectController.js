@@ -22,8 +22,35 @@ function findProject(id) {
 }
 
 async function listProjects(req, res) {
-  const projects = await Project.find().sort({ createdAt: -1 });
-  res.render("projects/index", { title: "Projects", projects });
+  const search = (req.query.search || "").trim();
+  const status = req.query.status || "";
+  const filter = {};
+
+  if (search) {
+    const safeSearch = search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const pattern = new RegExp(safeSearch, "i");
+    filter.$or = [{ name: pattern }, { client: pattern }];
+  }
+
+  if (STATUSES.includes(status)) {
+    filter.status = status;
+  }
+
+  const projects = await Project.find(filter).sort({ createdAt: -1 });
+
+  const counts = { total: await Project.countDocuments() };
+  for (const s of STATUSES) {
+    counts[s] = await Project.countDocuments({ status: s });
+  }
+
+  res.render("projects/index", {
+    title: "Projects",
+    projects,
+    counts,
+    search,
+    status,
+    statuses: STATUSES,
+  });
 }
 
 function newProject(req, res) {
