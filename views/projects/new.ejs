@@ -1,0 +1,13 @@
+<%- include("../partials/header", { title: "New project" }) %>
+
+<div class="container form-page">
+  <h2 class="mb-3">New project</h2>
+
+  <form action="/projects" method="POST" class="box">
+    <%- include("../partials/project-form") %>
+    <button type="submit" class="btn btn-brand">Save project</button>
+    <a href="/projects" class="btn btn-light border ms-2">Cancel</a>
+  </form>
+</div>
+
+<%- include("../partials/footer") %>
