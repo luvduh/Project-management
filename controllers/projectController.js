@@ -1,3 +1,4 @@
+const mongoose = require("mongoose");
 const { Project, STATUSES, PRIORITIES } = require("../models/Project");
 
 function getFormData(body) {
@@ -13,6 +14,11 @@ function getFormData(body) {
 
 function getErrors(err) {
   return Object.values(err.errors).map((e) => e.message);
+}
+
+function findProject(id) {
+  if (!mongoose.isValidObjectId(id)) return null;
+  return Project.findById(id);
 }
 
 async function listProjects(req, res) {
@@ -48,4 +54,10 @@ async function createProject(req, res) {
   }
 }
 
-module.exports = { listProjects, newProject, createProject };
+async function showProject(req, res) {
+  const project = await findProject(req.params.id);
+  if (!project) return res.status(404).render("404");
+  res.render("projects/show", { title: project.name, project });
+}
+
+module.exports = { listProjects, newProject, createProject, showProject };

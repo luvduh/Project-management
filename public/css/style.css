@@ -110,3 +110,17 @@ body {
 .form-page {
   max-width: 720px;
 }
+
+.label {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.description {
+  white-space: pre-line;
+}
+
+a {
+  color: var(--brand);
+}
