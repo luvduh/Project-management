@@ -60,4 +60,53 @@ async function showProject(req, res) {
   res.render("projects/show", { title: project.name, project });
 }
 
-module.exports = { listProjects, newProject, createProject, showProject };
+async function editProject(req, res) {
+  const project = await findProject(req.params.id);
+  if (!project) return res.status(404).render("404");
+  res.render("projects/edit", {
+    title: "Edit project",
+    project,
+    errors: [],
+    statuses: STATUSES,
+    priorities: PRIORITIES,
+  });
+}
+
+async function updateProject(req, res) {
+  const project = await findProject(req.params.id);
+  if (!project) return res.status(404).render("404");
+
+  const data = getFormData(req.body);
+  project.set(data);
+
+  try {
+    await project.save();
+    res.redirect(`/projects/${project._id}`);
+  } catch (err) {
+    if (err.name !== "ValidationError") throw err;
+    res.status(400).render("projects/edit", {
+      title: "Edit project",
+      project: { ...data, _id: project._id },
+      errors: getErrors(err),
+      statuses: STATUSES,
+      priorities: PRIORITIES,
+    });
+  }
+}
+
+async function deleteProject(req, res) {
+  const project = await findProject(req.params.id);
+  if (!project) return res.status(404).render("404");
+  await project.deleteOne();
+  res.redirect("/projects");
+}
+
+module.exports = {
+  listProjects,
+  newProject,
+  createProject,
+  showProject,
+  editProject,
+  updateProject,
+  deleteProject,
+};

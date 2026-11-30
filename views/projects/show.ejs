@@ -27,10 +27,13 @@
     <div class="label">Description</div>
     <p class="description"><%= project.description || "No description added." %></p>
 
-    <div class="text-muted small">
+    <div class="text-muted small mb-4">
       Created <%= project.createdAt.toLocaleDateString("en-CA") %>
       &middot; Last updated <%= project.updatedAt.toLocaleDateString("en-CA") %>
     </div>
+
+    <a href="/projects/<%= project._id %>/edit" class="btn btn-sm btn-brand">Edit</a>
+    <%- include("../partials/delete-button", { project }) %>
   </div>
 </div>
 

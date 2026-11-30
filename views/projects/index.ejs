@@ -35,6 +35,8 @@
               <td><%= project.dueDate ? project.dueDate.toLocaleDateString("en-CA", { timeZone: "UTC" }) : "-" %></td>
               <td class="text-end">
                 <a href="/projects/<%= project._id %>" class="btn btn-sm btn-light border">View</a>
+                <a href="/projects/<%= project._id %>/edit" class="btn btn-sm btn-light border">Edit</a>
+                <%- include("../partials/delete-button", { project }) %>
               </td>
             </tr>
           <% }) %>
