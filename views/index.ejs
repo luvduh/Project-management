@@ -1,9 +1,32 @@
 <%- include("partials/header", { title: "Home" }) %>
 
 <div class="container">
-  <div class="card-panel p-4">
-    <h1 class="page-title">Welcome to Stride</h1>
-    <p class="page-subtitle">Track your projects in one simple place.</p>
+  <div class="hero">
+    <h1>Keep track of your projects</h1>
+    <p>Stride is a simple place to save your projects, their status and their due dates.</p>
+    <a href="/projects" class="btn btn-brand">View projects</a>
+    <a href="/projects/new" class="btn btn-light border ms-2">Add a project</a>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-md-4">
+      <div class="box">
+        <h5>Add projects</h5>
+        <p>Save a project with a name, client, status, priority and due date.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="box">
+        <h5>Search and filter</h5>
+        <p>Find a project by name or show only the ones with a certain status.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="box">
+        <h5>Edit and delete</h5>
+        <p>Update a project as it moves along, or remove it when you no longer need it.</p>
+      </div>
+    </div>
   </div>
 </div>
 
